@@ -1,0 +1,69 @@
+# Menu-Driven Student Records Management
+
+import os
+
+# Step 0: Setup
+doc_path = os.path.expanduser("~/Documents")
+if not os.path.exists(doc_path):
+    os.makedirs(doc_path)
+
+while True:
+    print("""
+===== STUDENT RECORD SYSTEM =====
+1. Register Student
+2. Open Student Record
+3. Exit
+""")
+
+    choice = input("Enter your choice: ")
+    if choice == "1":
+        print("\n--- Register Student ---")
+        SN = input("Student No: ")
+        LN = input("Last Name: ")
+        FN = input("First Name: ")
+        MI = input("Middle Initial: ")
+        Program = input("Program: ")
+        Age = input("Age: ")
+        Gender = input("Gender: ")
+        Birthday = input("Birthday: ")
+        CN = input("Contact No: ")
+        data = [
+            f"Student No.: {SN}",
+            f"Full Name: {LN}, {FN} {MI}.",
+            f"Program: {Program}",
+            f"Age: {Age}",
+            f"Gender: {Gender}",
+            f"Birthday: {Birthday}",
+            f"Contact No.: {CN}"
+        ]
+
+        file_path = os.path.join(doc_path, "student_no.txt")
+
+        
+        with open("student_no.txt", "w") as f:
+            for line in data:
+                f.write(line + "\n")
+
+        print(f"\nRecord for student {SN} has been saved in your Documents folder.\n")
+
+    
+    elif choice == "2":
+        print("\n--- Open Student Record ---")
+        SN = input("Enter Student No: ")
+
+        try:
+            with open("student_no.txt", "r") as f:
+                print("\n--- Student Record ---")
+                for line in f:
+                    print(line.strip())
+                print("------------------------\n")
+        except FileNotFoundError:
+            print("Student record not found.\n")
+
+    
+    elif choice == "3":
+        print("\nThank you for using the Student Records Management System. Goodbye!\n")
+        break
+
+    else:
+        print("Invalid choice. Please try again.\n")
